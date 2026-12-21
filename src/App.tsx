@@ -22,6 +22,10 @@ const router = createHashRouter([
         lazy: async () => ({ Component: (await import("./pages/Journal.tsx")).Journal }),
       },
       {
+        path: "about",
+        lazy: async () => ({ Component: (await import("./pages/About.tsx")).About }),
+      },
+      {
         path: "*",
         lazy: async () => ({ Component: (await import("./pages/NotFound.tsx")).NotFound }),
       },

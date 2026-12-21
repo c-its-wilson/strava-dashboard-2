@@ -2,7 +2,7 @@
 
 Personal Strava training dashboard. Static site (Vite + React + TypeScript), deployed to GitHub Pages. The v1 it replaces is in `../strava1/dashboard-main`.
 
-Open work is tracked in `HANDOFF.md` (if it still exists). The README covers setup, configuration, deployment and Strava's terms in full.
+The README covers setup, configuration, deployment and Strava's terms in full.
 
 ## Commands
 
@@ -24,8 +24,9 @@ npm run format      # Prettier write
 - strava-v3 puts the client secret and refresh token in the token request's URL, and its error objects carry the request. Only ever print `err.message` (see `message()` in sync.ts), never the error object.
 - Route art and identity (name, photo, Strava profile/activity links and ids) are dev-server only. `siteConfig.showRouteArt` / `showIdentity` (`import.meta.env.DEV`) hide them in every production build; the `publish-training-data` Vite plugin (`scripts/lib/publish-training-data.ts`, using `src/lib/public-data.ts`) strips them from `<outDir>/data/training-data.json`; `deploy.yml` syncs with `STRAVA_INCLUDE_ROUTES=false`. Keep all of these. Any new field that identifies the athlete must be added to `toPublicData`.
 - `src/lib/` is pure logic (stats, dates, units, polyline, dashboard model) and is where unit tests concentrate.
+- `src/pages/` holds Dashboard, Journal, About and 404; journal entries live in `src/content/journal.ts`.
 - `src/charts/` are hand-built SVG charts on d3-scale/d3-shape. Every chart needs a table view and keyboard navigation.
-- Hash routing (React Router), so GitHub Pages needs no 404 workaround. Production builds run under a sub-path (`BASE_PATH=/training-log/`); don't hard-code root-relative URLs.
+- Hash routing (React Router), so GitHub Pages needs no 404 workaround. Production builds run under a sub-path (`BASE_PATH=/<repo>/`); don't hard-code root-relative URLs.
 
 ## Rules
 

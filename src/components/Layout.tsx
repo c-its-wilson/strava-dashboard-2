@@ -51,7 +51,8 @@ function Header() {
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <NavLink to="/" className="flex items-center gap-2.5 rounded-lg font-semibold tracking-tight text-ink" viewTransition>
           <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={28} height={28} className="rounded-lg" />
-          <span>{siteConfig.title}</span>
+          {/* Visually hidden on phones so three nav links fit; still names the link. */}
+          <span className="max-sm:sr-only">{siteConfig.title}</span>
         </NavLink>
         <nav aria-label="Main" className="flex items-center gap-1">
           <NavLink to="/" end className={linkClass} viewTransition>
@@ -59,6 +60,9 @@ function Header() {
           </NavLink>
           <NavLink to="/journal" className={linkClass} viewTransition>
             Journal
+          </NavLink>
+          <NavLink to="/about" className={linkClass} viewTransition>
+            About
           </NavLink>
           <button
             type="button"
