@@ -10,6 +10,14 @@ export interface JournalEntry {
 
 export const journal: JournalEntry[] = [
   {
+    date: "2026-12-21",
+    title: "Version 2",
+    paragraphs: [
+      "It's been a while! The site has been completely rewritten, this time by Claude rather than by me. It's now a static site on GitHub Pages instead of Vercel: a nightly job pulls my activities from Strava and the page loads a single file, rather than calling Strava on every visit like the old version did.",
+      "There's a lot more to look at too: a calendar heatmap, weekly totals, streaks, my Eddington number, gear mileage and more. The About page explains where the data comes from and what everything means.",
+    ],
+  },
+  {
     date: "2023-03-09",
     paragraphs: [
       "I added something new! A request to /api/commute will respond with the time of the next tram from my flat. I then set up a shortcut on my phone to do the GET request for me and return the response in a notification, saves me figuring out which tram stop is best to go to in the mornings.",
