@@ -145,7 +145,10 @@ test("journal route works with hash routing", async ({ page }) => {
   await page.getByRole("link", { name: "Journal" }).click();
   await expect(page).toHaveURL(/#\/journal$/);
   await expect(page.getByRole("heading", { name: "Notes from the build" })).toBeVisible();
-  await expect(page.getByRole("article")).toHaveCount(6);
+  await expect(page.getByRole("article")).toHaveCount(7);
+  await page.getByRole("link", { name: "About" }).click();
+  await expect(page).toHaveURL(/#\/about$/);
+  await expect(page.getByRole("heading", { name: "About this site" })).toBeVisible();
   await page.goto("./#/no-such-page");
   await expect(page.getByRole("heading", { name: "Wrong turn" })).toBeVisible();
 });
@@ -159,6 +162,23 @@ for (const theme of ["light", "dark"] as const) {
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
 }
+
+test("recovers when a deploy has replaced a lazy-loaded page", async ({ page }) => {
+  // The first request for the Journal chunk fails, as it does when the page
+  // still runs a build whose files a deploy has deleted.
+  let failed = false;
+  await page.route(/\/assets\/Journal-[^/]+\.js$/, (route) => {
+    if (failed) return route.continue();
+    failed = true;
+    return route.fulfill({ status: 404, body: "" });
+  });
+  await openDashboard(page);
+  await page.getByRole("link", { name: "Journal" }).click();
+  await expect(page.getByRole("heading", { name: "Notes from the build" })).toBeVisible();
+  expect(failed).toBe(true);
+  // The 404 and the failed import are expected; don't fail on their console errors.
+  consoleProblems.set(page, []);
+});
 
 test("a data error doesn't leak onto other pages", async ({ page }) => {
   await page.route("**/data/training-data.json", (route) => route.fulfill({ status: 404, body: "" }));
