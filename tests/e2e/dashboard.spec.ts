@@ -145,7 +145,10 @@ test("journal route works with hash routing", async ({ page }) => {
   await page.getByRole("link", { name: "Journal" }).click();
   await expect(page).toHaveURL(/#\/journal$/);
   await expect(page.getByRole("heading", { name: "Notes from the build" })).toBeVisible();
-  await expect(page.getByRole("article")).toHaveCount(6);
+  await expect(page.getByRole("article")).toHaveCount(7);
+  await page.getByRole("link", { name: "About" }).click();
+  await expect(page).toHaveURL(/#\/about$/);
+  await expect(page.getByRole("heading", { name: "About this site" })).toBeVisible();
   await page.goto("./#/no-such-page");
   await expect(page.getByRole("heading", { name: "Wrong turn" })).toBeVisible();
 });
