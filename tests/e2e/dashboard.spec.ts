@@ -163,6 +163,23 @@ for (const theme of ["light", "dark"] as const) {
   });
 }
 
+test("recovers when a deploy has replaced a lazy-loaded page", async ({ page }) => {
+  // The first request for the Journal chunk fails, as it does when the page
+  // still runs a build whose files a deploy has deleted.
+  let failed = false;
+  await page.route(/\/assets\/Journal-[^/]+\.js$/, (route) => {
+    if (failed) return route.continue();
+    failed = true;
+    return route.fulfill({ status: 404, body: "" });
+  });
+  await openDashboard(page);
+  await page.getByRole("link", { name: "Journal" }).click();
+  await expect(page.getByRole("heading", { name: "Notes from the build" })).toBeVisible();
+  expect(failed).toBe(true);
+  // The 404 and the failed import are expected; don't fail on their console errors.
+  consoleProblems.set(page, []);
+});
+
 test("a data error doesn't leak onto other pages", async ({ page }) => {
   await page.route("**/data/training-data.json", (route) => route.fulfill({ status: 404, body: "" }));
   await page.goto("./");
