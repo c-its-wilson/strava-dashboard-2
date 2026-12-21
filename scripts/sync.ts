@@ -47,14 +47,10 @@ async function main() {
   const creds = readCredentials();
   const refreshTokenFromFile = !envFilesBefore.has("STRAVA_REFRESH_TOKEN") && loadedFiles.length > 0;
 
-  if (args.real && typeof creds === "string") {
-    fail(
-      "--real needs all of STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET and STRAVA_REFRESH_TOKEN " +
-        "(run `npm run strava:auth` to get the refresh token). Drop --real to use mock data.",
-    );
-  }
   const useMock = !args.real;
 
+  // Before the credentials check: fresh data needs no credentials (e.g. the
+  // deploy workflow's Build step, after its Sync step has already run).
   if (args["if-needed"]) {
     const reason = needsSync(useMock ? "mock" : "strava");
     if (!reason) {
@@ -62,6 +58,13 @@ async function main() {
       return;
     }
     log(`↻ Syncing: ${reason}.`);
+  }
+
+  if (args.real && typeof creds === "string") {
+    fail(
+      "--real needs all of STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET and STRAVA_REFRESH_TOKEN " +
+        "(run `npm run strava:auth` to get the refresh token). Drop --real to use mock data.",
+    );
   }
 
   const startedAt = new Date();
