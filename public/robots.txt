@@ -1,0 +1,26 @@
+# Only takes effect at the ROOT of a domain (e.g. https://example.com/robots.txt).
+# On a GitHub Pages project site (https://<user>.github.io/<repo>/) crawlers
+# ignore this copy - see README "Search engines and AI crawlers".
+#
+# Search engines may fetch pages so they can read the "noindex" meta tag in
+# index.html (blocking them here would hide that tag and the URL could still
+# be listed). The raw data file is off limits to everyone.
+User-agent: *
+Disallow: /data/
+
+# OpenAI: model training and ChatGPT search
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+Disallow: /
+
+# Google: Gemini training and grounding (doesn't affect Google Search)
+User-agent: Google-Extended
+Disallow: /
+
+# Shared AI-training opt-out Google plans to honour from 2027
+User-agent: __usage_ai-training
+Disallow: /
+
+# Common Crawl, a source for many AI training datasets
+User-agent: CCBot
+Disallow: /

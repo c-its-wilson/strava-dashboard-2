@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+/* Theme is a data attribute set before first paint by the inline script in
+   index.html (localStorage choice, else the OS preference). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --page: #f3f4ef;
+  --surface: #ffffff;
+  --surface-2: #f5f6f1;
+  --surface-3: #ebede6;
+  --line: rgb(15 18 22 / 0.09);
+  --ink: #14171c;
+  --ink-2: #4f5762;
+  --ink-3: #5f6670;
+  --grid: #e7e8e3;
+  --axis: #c2c4be;
+  --accent: #d4f740;
+  --accent-ink: #0b0d10;
+  --focus: #14171c;
+  --good: #006c10;
+  --bad: #b42318;
+
+  /* Categorical sport colours - fixed order, CVD-validated (light surface). */
+  --series-run: #257de0;
+  --series-ride: #f47230;
+  --series-walk: #00b894;
+  --series-swim: #f2a600;
+  --series-other: #ee7fac;
+  /* De-emphasised series (past years etc.) */
+  --series-muted: #b9bdb5;
+
+  /* Sequential ramp (lime), empty -> most */
+  --heat-0: #ebede6;
+  --heat-1: #dcefa0;
+  --heat-2: #b5dc4a;
+  --heat-3: #7aa61c;
+  --heat-4: #4a6b0a;
+
+  --shadow-card: 0 1px 0 rgb(15 18 22 / 0.04), 0 8px 24px -12px rgb(15 18 22 / 0.12);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0a0c10;
+  --surface: #12161c;
+  --surface-2: #181d25;
+  --surface-3: #1f252e;
+  --line: rgb(255 255 255 / 0.08);
+  --ink: #eef1f5;
+  --ink-2: #a8b1bd;
+  --ink-3: #8d96a3;
+  --grid: #232a33;
+  --axis: #3a434f;
+  --accent: #d4ff3a;
+  --accent-ink: #0b0d10;
+  --focus: #d4ff3a;
+  --good: #53c556;
+  --bad: #ff8a80;
+
+  --series-run: #338ced;
+  --series-ride: #e76624;
+  --series-walk: #00a888;
+  --series-swim: #d28e05;
+  --series-other: #e24d8b;
+  --series-muted: #4a525e;
+
+  --heat-0: #1b2129;
+  --heat-1: #2f3d14;
+  --heat-2: #557a12;
+  --heat-3: #8fc21a;
+  --heat-4: #d4ff3a;
+
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -16px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+
+  --shadow-card: var(--shadow-card);
+}
+
+@layer base {
+  html {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Sticky header (+ sticky filter bar from the sm breakpoint) */
+    scroll-padding-top: 4.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    html {
+      /* Header + the filter bar's measured height (it wraps to two rows on
+         mid-width screens; FilterBar sets --filter-h) + breathing room. */
+      scroll-padding-top: calc(3.5rem + var(--filter-h, 3.75rem) + 1.25rem);
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* Axis ticks and table numbers align; standalone big numbers don't. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .strava-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  .strava-link:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Route lines draw themselves in once, unless the user prefers less motion. */
+@keyframes draw-route {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.route-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: draw-route 1.6s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fade-up 0.5s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* View transitions between routes (progressive enhancement). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

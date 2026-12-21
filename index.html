@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Training Log</title>
+    <meta name="description" content="A personal training log: runs, rides and everything in between." />
+    <!-- Keep this personal page out of search results and AI answers. Works at
+         any URL, including GitHub Pages project sites where robots.txt can't. -->
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4ef" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0c10" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // Apply the saved/OS theme before first paint to avoid a flash.
+      (function () {
+        try {
+          // Storage can throw (site data blocked); fall back to the OS setting
+          // and still sync theme-color below.
+          var saved = null;
+          try {
+            saved = localStorage.getItem("theme");
+          } catch (e) {}
+          var theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.dataset.theme = theme;
+          var color = theme === "dark" ? "#0a0c10" : "#f3f4ef";
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            m.setAttribute("content", color);
+          });
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This training log needs JavaScript to draw its charts.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

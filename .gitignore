@@ -1,0 +1,20 @@
+node_modules
+dist
+dev-dist
+coverage
+.vitest
+playwright-report
+test-results
+*.tsbuildinfo
+
+# Strava credentials - never commit
+.env
+.env.local
+.env.*.local
+
+# Generated training data (rebuilt by `npm run sync`; Strava's API policy
+# limits caching to 7 days, so it must not live in git history)
+public/data/*.json
+
+.DS_Store
+.e2e-dist
