@@ -36,15 +36,15 @@ Strava sometimes rotates the refresh token, and the old one stops working at onc
 
 ## Deploy to GitHub Pages
 
-1. Push to a GitHub repository whose default branch is `main`.
+1. Push to a GitHub repository whose default branch is `master`.
 2. **Settings → Pages → Source:** GitHub Actions.
 3. **Settings → Secrets and variables → Actions**, add these repository secrets:
    - `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, and `STRAVA_REFRESH_TOKEN` (from your `.env.local`).
    - _Recommended:_ `GH_PAT`, a fine-grained personal access token limited to this repository with **Secrets: Read and write** (Metadata: Read-only is added automatically) and nothing else. If Strava rotates the refresh token during a nightly build, the workflow uses it to update the `STRAVA_REFRESH_TOKEN` secret. Without it, the build logs a warning and you have to run `npm run strava:auth` and update the secret by hand. The token expires on the date you pick, so note it somewhere.
 4. _Optional:_ on the **Variables** tab of the same page, `STRAVA_INCLUDE_FOLLOWERS_ONLY` (see Configuration).
-5. Push to `main`, or run the workflow from the Actions tab.
+5. Push to `master`, or run the workflow from the Actions tab.
 
-[`deploy.yml`](.github/workflows/deploy.yml) runs on every push to `main`, at 04:17 UTC every night, and on demand. It syncs your real data without route shapes, runs the unit tests, builds with the right base path (`/<repo>/`) and publishes.
+[`deploy.yml`](.github/workflows/deploy.yml) runs on every push to `master`, at 04:17 UTC every night, and on demand. It syncs your real data without route shapes, runs the unit tests, builds with the right base path (`/<repo>/`) and publishes.
 
 [`ci.yml`](.github/workflows/ci.yml) runs typecheck, lint, unit and browser tests on pull requests and on pushes to other branches.
 

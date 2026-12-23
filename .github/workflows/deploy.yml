@@ -2,13 +2,13 @@ name: Build & deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
   schedule:
     # Nightly refresh. Strava's API policy caps cached data at 7 days and
     # requires deletions to disappear within 48 hours, so the training data is
     # rebuilt from scratch every day rather than stored.
-    - cron: "17 4 * * *"
+    - cron: "0 3 * * *"
 
 permissions:
   contents: read
